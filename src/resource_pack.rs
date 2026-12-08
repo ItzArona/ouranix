@@ -528,8 +528,10 @@ pub fn parse_resource_pack_zip(
     // Detect optional single top-level wrapper folder (e.g. "Faithful_32x/pack.mcmeta")
     let mut names: Vec<String> = Vec::with_capacity(zf.len());
     for i in 0..zf.len() {
-        if let Ok(f) = zf.by_index(i) {
-            names.push(f.name().replace('\\', "/"));
+        if let Ok(f) = zf.by_index(i)
+            && let Ok(name) = f.name()
+        {
+            names.push(name.replace('\\', "/"));
         }
     }
     let prefix = {
@@ -564,7 +566,8 @@ pub fn parse_resource_pack_zip(
         if f.is_dir() {
             continue;
         }
-        let full = f.name().replace('\\', "/");
+        let Ok(name) = f.name() else { continue };
+        let full = name.replace('\\', "/");
         if full.starts_with("__MACOSX/") {
             continue;
         }
@@ -1655,7 +1658,8 @@ pub fn paint_ai_resource_pack_zip(
                 if f.is_dir() {
                     continue;
                 }
-                let name = f.name().replace('\\', "/");
+                let Ok(name) = f.name() else { continue };
+                let name = name.replace('\\', "/");
                 if name.starts_with("__MACOSX/") || name.contains("..") {
                     continue;
                 }

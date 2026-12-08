@@ -97,25 +97,24 @@ pub fn read_zip_entry_bounded<R: Read>(
     total_used: &mut u64,
     max_total_bytes: u64,
 ) -> Result<Vec<u8>, String> {
+    let name = entry
+        .name()
+        .map_err(|e| format!("Invalid ZIP entry name: {e}"))?;
+    let label = format!("ZIP entry '{name}'");
     let declared = entry.size();
     if declared > max_entry_bytes {
         return Err(format!(
-            "ZIP entry '{}' declared uncompressed size ({} bytes) exceeds per-entry limit ({} bytes)",
-            entry.name(),
-            declared,
-            max_entry_bytes
+            "{label} declared uncompressed size ({declared} bytes) exceeds per-entry limit ({max_entry_bytes} bytes)"
         ));
     }
     let remaining = max_total_bytes.saturating_sub(*total_used);
     if declared > remaining {
         return Err(format!(
-            "ZIP entry '{}' exceeds cumulative archive decompression budget ({} MiB)",
-            entry.name(),
+            "{label} exceeds cumulative archive decompression budget ({} MiB)",
             max_total_bytes / (1024 * 1024)
         ));
     }
     let effective_limit = max_entry_bytes.min(remaining);
-    let label = format!("ZIP entry '{}'", entry.name());
     let buf = read_bounded(entry, effective_limit, &label)?;
     *total_used = total_used.saturating_add(buf.len() as u64);
     Ok(buf)
@@ -567,6 +566,28 @@ mod tests {
             "Gzip bomb must be rejected before full decompression!"
         );
         assert!(res.unwrap_err().contains("exceeded maximum allowed size"));
+    }
+
+    #[test]
+    fn test_zip_entry_budget_uses_decoded_name() {
+        let name = "caf\u{e9}.txt";
+        let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
+        writer
+            .start_file(name, SimpleFileOptions::default())
+            .unwrap();
+        writer.write_all(b"abc").unwrap();
+        let mut archive = zip::ZipArchive::new(writer.finish().unwrap()).unwrap();
+        let mut entry = archive.by_index(0).unwrap();
+        let mut used = 1;
+
+        let err = read_zip_entry_bounded(&mut entry, 3, &mut used, 3).unwrap_err();
+        assert!(err.contains(name));
+        assert_eq!(used, 1);
+        assert_eq!(
+            read_zip_entry_bounded(&mut entry, 3, &mut used, 4).unwrap(),
+            b"abc"
+        );
+        assert_eq!(used, 4);
     }
 
     #[test]

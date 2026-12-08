@@ -2241,7 +2241,8 @@ impl AssetLibrary {
             if f.is_dir() {
                 continue;
             }
-            let name = f.name().replace('\\', "/");
+            let Ok(name) = f.name() else { continue };
+            let name = name.replace('\\', "/");
             if name.contains("..") {
                 continue;
             }

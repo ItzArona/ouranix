@@ -146,7 +146,7 @@ pub fn fuzz_zip_bytes(data: &[u8]) {
     let max_entries = za.len().min(256);
     for i in 0..max_entries {
         if let Ok(mut f) = za.by_index(i) {
-            let name = f.name().to_string();
+            let Ok(name) = f.name() else { continue };
             let _ = io_guard::validate_single_filename(&name);
             if !f.is_dir() {
                 let _ = io_guard::read_zip_entry_bounded(

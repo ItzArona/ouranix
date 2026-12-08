@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "project": "ouranix",
-  "version": "1.5.0",
+  "version": "1.5.5",
   "projectLicense": "AGPL-3.0-or-later",
   "frontendComponents": [
     {
@@ -20,8 +20,8 @@
     "directCount": 19,
     "transitiveCount": 257,
     "licenseCounts": {
-      "MIT OR Apache-2.0": 156,
-      "MIT": 37,
+      "MIT OR Apache-2.0": 155,
+      "MIT": 38,
       "Apache-2.0 OR MIT": 10,
       "MIT/Apache-2.0": 8,
       "Apache-2.0": 7,
@@ -104,13 +104,6 @@
       "direct": false,
       "license": "MIT OR Apache-2.0",
       "repository": "https://github.com/rust-cli/anstyle.git"
-    },
-    {
-      "name": "arbitrary",
-      "version": "1.5.0",
-      "direct": false,
-      "license": "MIT OR Apache-2.0",
-      "repository": "https://github.com/rust-fuzz/arbitrary/"
     },
     {
       "name": "arrayvec",
@@ -412,13 +405,6 @@
       "direct": false,
       "license": "MIT",
       "repository": "https://github.com/ia0/data-encoding"
-    },
-    {
-      "name": "derive_arbitrary",
-      "version": "1.5.0",
-      "direct": false,
-      "license": "MIT OR Apache-2.0",
-      "repository": "https://github.com/rust-fuzz/arbitrary"
     },
     {
       "name": "digest",
@@ -890,6 +876,13 @@
       "repository": "https://github.com/rust-mobile/ndk"
     },
     {
+      "name": "nix",
+      "version": "0.31.4",
+      "direct": false,
+      "license": "MIT",
+      "repository": "https://github.com/nix-rust/nix"
+    },
+    {
       "name": "no-std-compat",
       "version": "0.4.1",
       "direct": false,
@@ -1213,7 +1206,7 @@
     },
     {
       "name": "serde_json",
-      "version": "1.0.154",
+      "version": "1.0.157",
       "direct": true,
       "license": "MIT OR Apache-2.0",
       "repository": "https://github.com/serde-rs/json"
@@ -1469,6 +1462,13 @@
       "direct": false,
       "license": "MIT OR Apache-2.0",
       "repository": "https://github.com/snapview/tungstenite-rs"
+    },
+    {
+      "name": "typed-path",
+      "version": "0.12.4",
+      "direct": false,
+      "license": "MIT OR Apache-2.0",
+      "repository": "https://github.com/chipsenkbeil/typed-path"
     },
     {
       "name": "typenum",
@@ -1808,10 +1808,10 @@
     },
     {
       "name": "zip",
-      "version": "2.6.1",
+      "version": "9.0.5",
       "direct": true,
       "license": "MIT",
-      "repository": "https://github.com/zip-rs/zip2.git"
+      "repository": "https://github.com/zip-rs/zip2"
     },
     {
       "name": "zlib-rs",

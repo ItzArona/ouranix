@@ -1661,7 +1661,8 @@ impl ModRegistry {
             if file.is_dir() {
                 continue;
             }
-            let name = file.name().replace('\\', "/");
+            let Ok(name) = file.name() else { continue };
+            let name = name.replace('\\', "/");
 
             // 1. Mod metadata discovery (Fabric / Quilt / NeoForge / Forge across MC 1.20.1, 1.21.1, 1.21.11!)
             if name == "fabric.mod.json" {

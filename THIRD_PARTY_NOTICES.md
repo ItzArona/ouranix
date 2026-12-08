@@ -56,11 +56,11 @@ THE SOFTWARE.
 | `rhai` | `1.27.0` | `MIT OR Apache-2.0` | https://github.com/rhaiscript/rhai |
 | `rustls` | `0.23.48` | `Apache-2.0 OR ISC OR MIT` | https://github.com/rustls/rustls |
 | `serde` | `1.0.229` | `MIT OR Apache-2.0` | https://github.com/serde-rs/serde |
-| `serde_json` | `1.0.154` | `MIT OR Apache-2.0` | https://github.com/serde-rs/json |
+| `serde_json` | `1.0.157` | `MIT OR Apache-2.0` | https://github.com/serde-rs/json |
 | `tokio` | `1.54.1` | `MIT` | https://github.com/tokio-rs/tokio |
 | `ureq` | `3.6.0` | `MIT OR Apache-2.0` | https://github.com/algesten/ureq |
 | `wgpu` | `24.0.5` | `MIT OR Apache-2.0` | https://github.com/gfx-rs/wgpu |
-| `zip` | `2.6.1` | `MIT` | https://github.com/zip-rs/zip2.git |
+| `zip` | `9.0.5` | `MIT` | https://github.com/zip-rs/zip2 |
 
 ---
 
@@ -70,8 +70,8 @@ THE SOFTWARE.
 
 | SPDX License Expression | Crate Count |
 | :--- | ---: |
-| `MIT OR Apache-2.0` | 156 |
-| `MIT` | 37 |
+| `MIT OR Apache-2.0` | 155 |
+| `MIT` | 38 |
 | `Apache-2.0 OR MIT` | 10 |
 | `MIT/Apache-2.0` | 8 |
 | `Apache-2.0` | 7 |
@@ -110,7 +110,6 @@ THE SOFTWARE.
 | `anstyle-parse` | `1.0.0` | `MIT OR Apache-2.0` | https://github.com/rust-cli/anstyle.git |
 | `anstyle-query` | `1.1.5` | `MIT OR Apache-2.0` | https://github.com/rust-cli/anstyle.git |
 | `anstyle-wincon` | `3.0.11` | `MIT OR Apache-2.0` | https://github.com/rust-cli/anstyle.git |
-| `arbitrary` | `1.5.0` | `MIT OR Apache-2.0` | https://github.com/rust-fuzz/arbitrary/ |
 | `arrayvec` | `0.7.8` | `MIT OR Apache-2.0` | https://github.com/bluss/arrayvec |
 | `ash` | `0.38.0+1.3.281` | `MIT OR Apache-2.0` | https://github.com/ash-rs/ash |
 | `atomic-waker` | `1.1.2` | `Apache-2.0 OR MIT` | https://github.com/smol-rs/atomic-waker |
@@ -154,7 +153,6 @@ THE SOFTWARE.
 | `crunchy` | `0.2.4` | `MIT` | https://github.com/eira-fransham/crunchy |
 | `crypto-common` | `0.1.7` | `MIT OR Apache-2.0` | https://github.com/RustCrypto/traits |
 | `data-encoding` | `2.11.1` | `MIT` | https://github.com/ia0/data-encoding |
-| `derive_arbitrary` | `1.5.0` | `MIT OR Apache-2.0` | https://github.com/rust-fuzz/arbitrary |
 | `digest` | `0.10.7` | `MIT OR Apache-2.0` | https://github.com/RustCrypto/traits |
 | `document-features` | `0.2.12` | `MIT OR Apache-2.0` | https://github.com/slint-ui/document-features |
 | `either` | `1.19.0` | `MIT OR Apache-2.0` | https://github.com/rayon-rs/either |
@@ -222,6 +220,7 @@ THE SOFTWARE.
 | `moxcms` | `0.8.1` | `BSD-3-Clause OR Apache-2.0` | https://github.com/awxkee/moxcms.git |
 | `naga` | `24.0.0` | `MIT OR Apache-2.0` | https://github.com/gfx-rs/wgpu/tree/trunk/naga |
 | `ndk-sys` | `0.5.0+25.2.9519653` | `MIT OR Apache-2.0` | https://github.com/rust-mobile/ndk |
+| `nix` | `0.31.4` | `MIT` | https://github.com/nix-rust/nix |
 | `no-std-compat` | `0.4.1` | `MIT` | https://gitlab.com/jD91mZM2/no-std-compat |
 | `num-traits` | `0.2.19` | `MIT OR Apache-2.0` | https://github.com/rust-num/num-traits |
 | `objc` | `0.2.7` | `MIT` | http://github.com/SSheldon/rust-objc |
@@ -268,7 +267,7 @@ THE SOFTWARE.
 | `serde` | `1.0.229` | `MIT OR Apache-2.0` | https://github.com/serde-rs/serde |
 | `serde_core` | `1.0.229` | `MIT OR Apache-2.0` | https://github.com/serde-rs/serde |
 | `serde_derive` | `1.0.229` | `MIT OR Apache-2.0` | https://github.com/serde-rs/serde |
-| `serde_json` | `1.0.154` | `MIT OR Apache-2.0` | https://github.com/serde-rs/json |
+| `serde_json` | `1.0.157` | `MIT OR Apache-2.0` | https://github.com/serde-rs/json |
 | `serde_path_to_error` | `0.1.20` | `MIT OR Apache-2.0` | https://github.com/dtolnay/path-to-error |
 | `serde_urlencoded` | `0.7.1` | `MIT/Apache-2.0` | https://github.com/nox/serde_urlencoded |
 | `sha1` | `0.10.7` | `MIT OR Apache-2.0` | https://github.com/RustCrypto/hashes |
@@ -305,6 +304,7 @@ THE SOFTWARE.
 | `tracing` | `0.1.44` | `MIT` | https://github.com/tokio-rs/tracing |
 | `tracing-core` | `0.1.36` | `MIT` | https://github.com/tokio-rs/tracing |
 | `tungstenite` | `0.29.0` | `MIT OR Apache-2.0` | https://github.com/snapview/tungstenite-rs |
+| `typed-path` | `0.12.4` | `MIT OR Apache-2.0` | https://github.com/chipsenkbeil/typed-path |
 | `typenum` | `1.20.1` | `MIT OR Apache-2.0` | https://github.com/paholg/typenum |
 | `unicode-ident` | `1.0.27` | `(MIT OR Apache-2.0) AND Unicode-3.0` | https://github.com/dtolnay/unicode-ident |
 | `unicode-width` | `0.1.14` | `MIT OR Apache-2.0` | https://github.com/unicode-rs/unicode-width |
@@ -353,7 +353,7 @@ THE SOFTWARE.
 | `zerocopy` | `0.8.65` | `BSD-2-Clause OR Apache-2.0 OR MIT` | https://github.com/google/zerocopy |
 | `zerocopy-derive` | `0.8.65` | `BSD-2-Clause OR Apache-2.0 OR MIT` | https://github.com/google/zerocopy |
 | `zeroize` | `1.9.2` | `Apache-2.0 OR MIT` | https://github.com/RustCrypto/utils |
-| `zip` | `2.6.1` | `MIT` | https://github.com/zip-rs/zip2.git |
+| `zip` | `9.0.5` | `MIT` | https://github.com/zip-rs/zip2 |
 | `zlib-rs` | `0.6.9` | `Zlib` | https://github.com/trifectatechfoundation/zlib-rs |
 | `zmij` | `1.0.23` | `MIT` | https://github.com/dtolnay/zmij |
 | `zopfli` | `0.8.4` | `Apache-2.0` | https://github.com/zopfli-rs/zopfli |

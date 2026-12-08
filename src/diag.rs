@@ -303,8 +303,9 @@ mod tests {
         .unwrap();
 
         let mut archive = zip::ZipArchive::new(Cursor::new(zip_bytes)).unwrap();
-        let names: Vec<String> = (0..archive.len())
-            .map(|i| archive.by_index(i).unwrap().name().to_string())
+        let names: Vec<String> = archive
+            .file_names()
+            .map(|name| name.unwrap().into_owned())
             .collect();
         assert!(names.contains(&"README_DIAG.txt".to_string()));
         assert!(names.contains(&"doctor.json".to_string()));
